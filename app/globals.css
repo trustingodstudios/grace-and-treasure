@@ -32,6 +32,11 @@
 .pathway-promise{min-height:77px;margin:0;padding:19px 20px;border-bottom:1px solid var(--line);color:var(--rosewood);font-size:12px;line-height:1.55}
 .pathway .destination{min-height:78px;padding:17px 19px}
 .pathway .destination strong{font-size:19px}
+.pathway a.destination{cursor:pointer}
+.pathway .destination.pending{background:#faf7f5;cursor:default}
+.pathway .destination.pending:hover{background:#faf7f5}
+.footer-link{color:var(--cream);font-size:12px;font-weight:600;line-height:1.4;text-decoration:none}
+.footer-link:hover{text-decoration:underline;text-underline-offset:4px}
 .pending-note{margin:18px auto 0;text-align:center}
 @media(max-width:760px){.pathway-list{grid-template-columns:1fr}.pathway .pathway-promise{min-height:0}.pathways{padding-block:30px 44px}}
 

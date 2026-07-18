@@ -9,11 +9,11 @@ const pathways: { id: string; title: string; promise: string; cue: string; items
     cue: "Thoughtfully gathered",
     promise: "Secondhand finds and faith-filled resources chosen with care.",
     items: [
-      { name: "eBay", note: "Resale finds for home, family, and everyday life" },
+      { name: "eBay", note: "Resale finds for home, family, and everyday life", href: "https://www.ebay.com/usr/graceandtreasure" },
       { name: "Etsy", note: "Children’s Christian coloring studies", status: "Coming soon" },
-      { name: "Depop", note: "Curated clothing and distinctive secondhand pieces" },
-      { name: "Mercari", note: "Practical treasures ready for a new home" },
-      { name: "Poshmark", note: "Closet finds, accessories, and more" },
+      { name: "Depop", note: "Curated clothing and distinctive secondhand pieces", href: "https://www.depop.com/_savedbygrace/" },
+      { name: "Mercari", note: "Practical treasures ready for a new home", href: "https://www.mercari.com/u/graceandtreasure/?sv=0" },
+      { name: "Poshmark", note: "Closet finds, accessories, and more", href: "https://poshmark.com/closet/gracentreasure" },
     ],
   },
   {
@@ -22,10 +22,11 @@ const pathways: { id: string; title: string; promise: string; cue: string; items
     cue: "Come along with Shelby",
     promise: "Watch the stewardship journey and stay close to what comes next.",
     items: [
-      { name: "TikTok", note: "Reselling, family life, and everyday progress" },
-      { name: "YouTube", note: "Full episodes and the deeper story" },
-      { name: "Email list", note: "New resources, milestones, and notes from Shelby" },
-      { name: "Instagram", note: "Grace & Treasure in photos and short updates" },
+      { name: "TikTok", note: "Reselling, family life, and everyday progress", href: "https://www.tiktok.com/@graceandtreasure" },
+      { name: "YouTube", note: "Full episodes and the deeper story", status: "Coming soon" },
+      { name: "Email list", note: "New resources, milestones, and notes from Shelby", href: "#connect" },
+      { name: "Instagram", note: "Grace & Treasure in photos and short updates", href: "https://www.instagram.com/graceandtreasure" },
+      { name: "Linktree", note: "Every Grace & Treasure destination in one place", href: "https://linktr.ee/graceandtreasure" },
     ],
   },
   {
@@ -35,9 +36,9 @@ const pathways: { id: string; title: string; promise: string; cue: string; items
     promise: "Support practical acts of kindness through the Grace & Treasure ministry.",
     items: [
       { name: "Zeffy", note: "One-time or recurring ministry support", status: "Setting up" },
-      { name: "Cash App", note: "A simple way to support the generosity fund" },
-      { name: "Venmo", note: "Give directly from your Venmo account" },
-      { name: "PayPal", note: "One-time support through PayPal" },
+      { name: "Cash App", note: "Temporary account name: Genesis Gardens Kids", href: "https://cash.app/$genesisgardenskids" },
+      { name: "Venmo", note: "Give through @graceandtreasure", href: "https://venmo.com/u/graceandtreasure" },
+      { name: "PayPal", note: "One-time support through PayPal", status: "Coming soon" },
     ],
   },
 ];
@@ -85,15 +86,15 @@ export default function Home() {
                   <div className="destination-list">
                     <p className="pathway-promise">{pathway.promise}</p>
                     {pathway.items.map((item) => item.href ? (
-                      <a className="destination" href={item.href} key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><b aria-hidden="true">↗</b></a>
+                      <a className="destination" href={item.href} key={item.name} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noreferrer" : undefined}><span><strong>{item.name}</strong><small>{item.note}</small></span><b aria-hidden="true">↗</b></a>
                     ) : (
-                      <a className="destination pending" href="#links-pending" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span>{item.status ? <em>{item.status}</em> : <b aria-hidden="true">↗</b>}</a>
+                      <div className="destination pending" key={item.name}><span><strong>{item.name}</strong><small>{item.note}</small></span><em>{item.status ?? "Coming soon"}</em></div>
                     ))}
                   </div>
                 </details>
               ))}
             </div>
-            <p className="pending-note" id="links-pending">The destinations are staged and ready for Shelby’s official profile links. Nothing will be published until those links are confirmed.</p>
+            <p className="pending-note" id="links-pending">Live destinations are linked and open in a new tab. Etsy, YouTube, Zeffy, and PayPal will activate as their accounts become ready.</p>
           </div>
         </section>
 
@@ -120,7 +121,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer><div className="shell footer-inner"><a href="#top"><img src="grace-treasure-wordmark.png" alt="Grace and Treasure" /></a><p>Faithful finds · meaningful living</p><p>© {new Date().getFullYear()} Grace &amp; Treasure</p></div></footer>
+      <footer><div className="shell footer-inner"><a href="#top"><img src="grace-treasure-wordmark.png" alt="Grace and Treasure" /></a><a className="footer-link" href="https://linktr.ee/graceandtreasure" target="_blank" rel="noreferrer">Visit our Linktree ↗</a><p>© {new Date().getFullYear()} Grace &amp; Treasure</p></div></footer>
     </>
   );
 }

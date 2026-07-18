@@ -41,3 +41,6 @@ next-env.d.ts
 /.wrangler/
 /outputs/
 /work/
+
+# private planning and session handoffs
+GRACE-AND-TREASURE-HANDOFF.md
